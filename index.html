@@ -4,25 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>My Mini Word Processor (Grade 3)</title>
+
   <style>
     :root{
       --bg1:#eaf7ff;
       --bg2:#fff3d6;
-      --card:#ffffff;
       --ink:#132033;
       --muted:#4b5b73;
-      --line:#e7ecf5;
       --shadow: 0 12px 30px rgba(19,32,51,.10);
-
-      --accent:#3b82f6;
-      --accent2:#22c55e;
-      --accent3:#f97316;
-      --accent4:#a855f7;
-
       --good:#16a34a;
-      --warn:#f59e0b;
-      --bad:#ef4444;
-
       --radius:18px;
     }
 
@@ -39,7 +29,6 @@
         #f7fbff;
     }
 
-    /* Fun background dots */
     body::before{
       content:"";
       position:fixed;
@@ -57,36 +46,19 @@
     .wrap{max-width:1150px; margin:0 auto; padding:14px;}
 
     header{
-      position:sticky;
-      top:0;
-      z-index:10;
+      position:sticky; top:0; z-index:10;
       padding:14px 14px 10px;
       backdrop-filter: blur(10px);
       background: rgba(255,255,255,.78);
       border-bottom:1px solid rgba(231,236,245,.9);
     }
 
-    .titleRow{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      min-width:260px;
-    }
+    .titleRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .brand{display:flex;align-items:center;gap:10px;min-width:260px;}
 
     .logo{
-      width:44px;
-      height:44px;
-      border-radius:14px;
-      display:grid;
-      place-items:center;
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
       background: linear-gradient(135deg, rgba(59,130,246,.18), rgba(168,85,247,.18));
       border:1px solid rgba(231,236,245,.9);
       box-shadow: 0 10px 22px rgba(19,32,51,.08);
@@ -96,20 +68,13 @@
     h1{margin:0; font-size:18px; line-height:1.1;}
     .sub{margin-top:4px; color:var(--muted); font-size:13px;}
 
-    .grid{
-      display:grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap:14px;
-      margin-top:14px;
-    }
-    @media (max-width: 920px){
-      .grid{grid-template-columns:1fr;}
-    }
+    .grid{display:grid;grid-template-columns: 1.35fr 0.65fr;gap:14px;margin-top:14px;}
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr;} }
 
     .card{
       background:rgba(255,255,255,.95);
       border:1px solid rgba(231,236,245,.95);
-      border-radius:var(--radius);
+      border-radius:18px;
       box-shadow: var(--shadow);
       overflow:hidden;
     }
@@ -124,70 +89,45 @@
       flex-wrap:wrap;
     }
 
-    .toolbar{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      flex-wrap:wrap;
-    }
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
 
     .group{
-      display:flex;
-      gap:8px;
-      align-items:center;
-      padding:8px;
-      border:1px solid rgba(231,236,245,.95);
-      border-radius:16px;
-      background:#fff;
+      display:flex;gap:8px;align-items:center;
+      padding:8px;border:1px solid rgba(231,236,245,.95);
+      border-radius:16px;background:#fff;
       box-shadow: 0 6px 16px rgba(19,32,51,.06);
     }
 
     .btn{
-      border:0;
-      background:#fff;
-      padding:10px 12px;
-      border-radius:14px;
-      cursor:pointer;
-      font-size:14px;
-      font-weight:650;
-      color:var(--ink);
-      display:inline-flex;
-      gap:8px;
-      align-items:center;
+      border:0;background:#fff;
+      padding:10px 12px;border-radius:14px;
+      cursor:pointer;font-size:14px;font-weight:650;color:var(--ink);
+      display:inline-flex;gap:8px;align-items:center;
       transition: transform .08s ease, box-shadow .12s ease;
       box-shadow: 0 6px 0 rgba(19,32,51,.08);
+      user-select:none;
     }
     .btn:active{ transform: translateY(2px); box-shadow: 0 4px 0 rgba(19,32,51,.08); }
 
     .btn.smallBtn{ padding:9px 10px; font-size:13px; font-weight:650; }
 
-    .btn.primary{
-      background: linear-gradient(135deg, rgba(59,130,246,.18), rgba(59,130,246,.10));
+    .btn.toolBtn{ padding:10px 12px; font-size:14px; font-weight:800; border-radius:16px; }
+    .btn.toolBtn .icon{
+      width:28px;height:28px;border-radius:12px;
+      display:grid;place-items:center;
+      background: rgba(19,32,51,.06);
+      border:1px solid rgba(231,236,245,.95);
+      font-size:16px;line-height:1;
     }
-    .btn.green{
-      background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(34,197,94,.10));
-    }
-    .btn.orange{
-      background: linear-gradient(135deg, rgba(249,115,22,.18), rgba(249,115,22,.10));
-    }
-    .btn.purple{
-      background: linear-gradient(135deg, rgba(168,85,247,.18), rgba(168,85,247,.10));
-    }
+    .btn.toolBtn .label{ letter-spacing:.2px; }
+    @media (max-width: 520px){ .btn.toolBtn .label{ display:none; } .btn.toolBtn{ padding:10px 10px; } }
 
-    .btn[aria-pressed="true"]{
-      outline: 3px solid rgba(59,130,246,.22);
-      box-shadow: 0 6px 0 rgba(59,130,246,.20);
-    }
+    .btn.orange{ background: linear-gradient(135deg, rgba(249,115,22,.18), rgba(249,115,22,.10)); }
+    .btn.purple{ background: linear-gradient(135deg, rgba(168,85,247,.18), rgba(168,85,247,.10)); }
 
-    label.small{
-      font-size:12px;
-      color:var(--muted);
-      font-weight:700;
-      letter-spacing:.2px;
-      margin-left:2px;
-    }
+    label.small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px;margin-left:2px;}
 
-    select, input[type="color"]{
+    select,input[type="color"]{
       border:1px solid rgba(231,236,245,.95);
       border-radius:14px;
       padding:10px 10px;
@@ -197,7 +137,6 @@
       color:var(--ink);
       box-shadow: 0 6px 16px rgba(19,32,51,.06);
     }
-
     input[type="color"]{ padding:2px 4px; height:40px; width:48px; }
 
     .editorWrap{ padding:12px; }
@@ -216,53 +155,33 @@
       font-size:16px;
     }
 
-    .editor h2{ margin-top:0; }
+    .editor:empty::before{
+      content:"Click here and start writing! ✨\A\AThen try the Columns tool (1, 2, or 3).";
+      white-space:pre-wrap;
+      color: rgba(75,91,115,.85);
+    }
 
     .hint{
       margin-top:10px;
       color:var(--muted);
       font-size:13px;
-      display:flex;
-      gap:8px;
-      align-items:flex-start;
+      display:flex;gap:8px;align-items:flex-start;
       padding:10px 12px;
       border-radius:16px;
       background: rgba(59,130,246,.08);
       border:1px solid rgba(59,130,246,.14);
     }
-
     .hint .emoji{ font-size:18px; line-height:1; }
 
-    /* Columns via CSS classes */
     .cols-1{column-count:1; column-gap:26px;}
     .cols-2{column-count:2; column-gap:26px;}
     .cols-3{column-count:3; column-gap:26px;}
 
-    /* Sidebar */
     .sideBody{ padding:12px; }
 
-    .progressWrap{
-      width:100%;
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .progressBar{
-      flex:1;
-      height:12px;
-      border-radius:999px;
-      background: rgba(19,32,51,.08);
-      overflow:hidden;
-    }
-
-    .progressFill{
-      width:0%;
-      height:100%;
-      border-radius:999px;
-      background: linear-gradient(90deg, rgba(59,130,246,.9), rgba(34,197,94,.9), rgba(249,115,22,.9));
-      transition: width .25s ease;
-    }
+    .progressWrap{width:100%;display:flex;align-items:center;gap:10px;}
+    .progressBar{flex:1;height:12px;border-radius:999px;background: rgba(19,32,51,.08);overflow:hidden;}
+    .progressFill{width:0%;height:100%;border-radius:999px;background: linear-gradient(90deg, rgba(59,130,246,.9), rgba(34,197,94,.9), rgba(249,115,22,.9));transition: width .25s ease;}
 
     .challenge{
       border:1px solid rgba(231,236,245,.95);
@@ -276,10 +195,7 @@
     .challenge h3{
       margin:0 0 6px 0;
       font-size:14px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:8px;
+      display:flex;justify-content:space-between;align-items:center;gap:8px;
     }
 
     .badge{
@@ -292,38 +208,37 @@
       white-space:nowrap;
       font-weight:800;
     }
-
     .badge.ok{ border-color: rgba(22,163,74,.25); color: var(--good); background: rgba(22,163,74,.08); }
     .badge.no{ border-color: rgba(245,158,11,.28); color:#b45309; background: rgba(245,158,11,.10); }
 
     .challenge p{ margin:0; color:var(--muted); font-size:13px; }
     .challenge ul{ margin:8px 0 0 18px; color:var(--muted); font-size:13px; }
 
-    .row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
-
-    .kbd{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size:12px;
-      padding:2px 6px;
+    .miniBadge{
+      display:flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:999px;
       border:1px solid rgba(231,236,245,.95);
-      border-radius:10px;
       background:#fff;
-      color:var(--ink);
-      font-weight:700;
+      font-weight:900;font-size:13px;color:var(--muted);
+      box-shadow: 0 10px 22px rgba(19,32,51,.06);
+      user-select:none;
+      margin-bottom:10px;
     }
-
-    .footerNote{
-      padding:10px 12px;
-      border-top:1px solid rgba(231,236,245,.95);
-      color:var(--muted);
-      font-size:12px;
-      background: rgba(255,255,255,.75);
+    .miniBadge .dot{
+      width:26px;height:26px;border-radius:999px;
+      display:grid;place-items:center;
+      background: rgba(19,32,51,.06);
+      border:1px solid rgba(231,236,245,.95);
+      font-size:16px;
     }
+    .miniBadge.done{ color: var(--good); border-color: rgba(22,163,74,.20); background: rgba(22,163,74,.06); }
+    .miniBadge.done .dot{ background: rgba(22,163,74,.12); border-color: rgba(22,163,74,.20); }
 
-    /* Print friendly */
+    .footerNote{padding:10px 12px;border-top:1px solid rgba(231,236,245,.95);color:var(--muted);font-size:12px;background: rgba(255,255,255,.75);}
+
     @media print{
       header, .hint, aside{ display:none !important; }
-      body::before{ display:none; }
+      body::before{ display:none !important; }
       .card{ box-shadow:none; border:0; }
       .editor{ border:0; }
       .wrap{ max-width:100%; }
@@ -335,18 +250,18 @@
   <header>
     <div class="wrap">
       <div class="titleRow">
-        <div>
-          <div class="brand">
-            <div class="logo" aria-hidden="true">📝</div>
-            <div>
-              <h1>My Mini Word Processor</h1>
-              <div class="sub">Grade 3: select text and use the buttons to edit. Complete the challenges!</div>
-            </div>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">📝</div>
+          <div>
+            <h1>My Mini Word Processor</h1>
+            <div class="sub">Grade 3: write from scratch, then use the tools. One challenge: Columns!</div>
           </div>
         </div>
-        <div class="row">
-          <button class="btn orange" id="btnReset" title="Volver al inicio">↩ Reset</button>
-          <button class="btn purple" id="btnPrint" title="Imprimir o guardar en PDF">🖨 Print</button>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn orange" id="btnReset" title="Back to blank page">↩ Reset</button>
+          <button class="btn purple" id="btnPrint" title="Print or save as PDF">🖨 Print</button>
+          <button class="btn" id="btnClear" title="Clear all text">🧹 Clear</button>
         </div>
       </div>
     </div>
@@ -355,10 +270,10 @@
   <main class="wrap">
     <div class="grid">
 
-      <!-- Editor Card -->
       <section class="card" aria-label="Editor">
         <div class="cardHead">
           <div class="toolbar" role="toolbar" aria-label="Formatting toolbar">
+
             <div class="group" aria-label="Font size and color">
               <label class="small" for="fontSize">Size</label>
               <select id="fontSize" title="Font size">
@@ -374,21 +289,30 @@
             </div>
 
             <div class="group" aria-label="Basic styling">
-              <button class="btn" data-cmd="bold" aria-pressed="false" title="Bold"><b>B</b></button>
-              <button class="btn" data-cmd="italic" aria-pressed="false" title="Italic"><i>I</i></button>
-              <button class="btn" data-cmd="underline" aria-pressed="false" title="Underline"><u>U</u></button>
+              <button class="btn toolBtn" data-cmd="bold" title="Bold">
+                <span class="icon" aria-hidden="true">💪</span>
+                <span class="label">Bold</span>
+              </button>
+              <button class="btn toolBtn" data-cmd="italic" title="Italic">
+                <span class="icon" aria-hidden="true">🎨</span>
+                <span class="label">Italic</span>
+              </button>
+              <button class="btn toolBtn" data-cmd="underline" title="Underline">
+                <span class="icon" aria-hidden="true">🔎</span>
+                <span class="label">Underline</span>
+              </button>
             </div>
 
             <div class="group" aria-label="Alignment">
-              <button class="btn smallBtn primary" data-cmd="justifyLeft" aria-pressed="false" title="Alinear a la izquierda">⬅ Left</button>
-              <button class="btn smallBtn primary" data-cmd="justifyCenter" aria-pressed="false" title="Centrar">↔ Center</button>
-              <button class="btn smallBtn primary" data-cmd="justifyRight" aria-pressed="false" title="Alinear a la derecha">➡ Right</button>
-              <button class="btn smallBtn primary" data-cmd="justifyFull" aria-pressed="false" title="Justificar">☰ Justify</button>
+              <button class="btn smallBtn" data-cmd="justifyLeft" title="Align left">⬅ Left</button>
+              <button class="btn smallBtn" data-cmd="justifyCenter" title="Center">↔ Center</button>
+              <button class="btn smallBtn" data-cmd="justifyRight" title="Align right">➡ Right</button>
+              <button class="btn smallBtn" data-cmd="justifyFull" title="Justify">☰ Justify</button>
             </div>
 
             <div class="group" aria-label="Lists">
-              <button class="btn smallBtn green" data-cmd="insertUnorderedList" aria-pressed="false" title="Lista con viñetas">• Bullets</button>
-              <button class="btn smallBtn green" data-cmd="insertOrderedList" aria-pressed="false" title="Lista numerada">1. Numbers</button>
+              <button class="btn smallBtn" data-cmd="insertUnorderedList" title="Bulleted list">• Bullets</button>
+              <button class="btn smallBtn" data-cmd="insertOrderedList" title="Numbered list">1. Numbers</button>
             </div>
 
             <div class="group" aria-label="Columns">
@@ -401,211 +325,142 @@
             </div>
 
             <div class="group" aria-label="Extra">
-              <button class="btn" id="btnUndo" title="Undo"><span class="kbd">Ctrl</span>+<span class="kbd">Z</span></button>
-              <button class="btn" id="btnRedo" title="Redo"><span class="kbd">Ctrl</span>+<span class="kbd">Y</span></button>
-              <button class="btn" id="btnClear" title="Clear all text">🧹 Clear</button>
+              <button class="btn" id="btnUndo" title="Undo">↩ Undo</button>
+              <button class="btn" id="btnRedo" title="Redo">↪ Redo</button>
             </div>
+
           </div>
         </div>
 
         <div class="editorWrap">
-          <div
-            id="editor"
-            class="editor cols-1"
-            contenteditable="true"
-            spellcheck="true"
-            aria-label="Editable text area"
-          >
-            <h2>Hello, Writer!</h2>
-            <p>
-              This is your practice document. Click and start writing.
-              Select words with the mouse and use the toolbar to change them.
-            </p>
-
-            <p>
-              <b>Tip:</b> Select some text first, then change its size or color.
-            </p>
-
-            <p>
-              Story starter: <i>One day, a tiny robot found a mysterious box...</i>
-            </p>
-          </div>
+          <div id="editor" class="editor cols-1" contenteditable="true" spellcheck="true" aria-label="Editable text area"></div>
 
           <div class="hint" role="note">
             <div class="emoji" aria-hidden="true">💡</div>
-            <div><b>Tip:</b> primero <b>selecciona</b> palabras con el mouse. Luego usa los botones (tamaño, color, alineación, listas y columnas).</div>
+            <div><b>Tip:</b> Write anything, then use <b>Columns</b> to split your writing into newspaper-style columns.</div>
           </div>
         </div>
 
-        <div class="footerNote">
-          Works best on desktop/laptop. This uses the browser’s built-in editing commands for practice.
-        </div>
+        <div class="footerNote">Auto-check is on. Switch to 2 columns to earn the badge.</div>
       </section>
 
-      <!-- Sidebar Card -->
-      <aside class="card" aria-label="Challenges">
+      <aside class="card" aria-label="Challenge">
         <div class="cardHead">
-          <strong>5 Challenges (easy to hard)</strong>
-          <div class="progressWrap">
-            <div class="progressBar" aria-label="Progreso"><div class="progressFill" id="progressFill"></div></div>
-            <span class="small" id="progress">Progress: 0/5</span>
+          <strong>Badge &amp; Progress</strong>
+          <div class="progressWrap" style="min-width:230px">
+            <div class="progressBar" aria-label="Progress"><div class="progressFill" id="progressFill"></div></div>
+            <span class="small" id="progress">0/5</span>
           </div>
         </div>
 
         <div class="sideBody">
+          <div class="miniBadge" id="mini1" data-emoji="✏️"><span class="dot">✏️</span>Writer</div>
+          <div class="miniBadge" id="mini2" data-emoji="🎨"><span class="dot">🎨</span>Styler</div>
+          <div class="miniBadge" id="mini3" data-emoji="📋"><span class="dot">📋</span>List Maker</div>
+          <div class="miniBadge" id="mini4" data-emoji="↔️"><span class="dot">↔️</span>Aligner</div>
+          <div class="miniBadge" id="mini5" data-emoji="📰"><span class="dot">📰</span>Columns Master</div>
+
           <div class="challenge" id="c1">
-            <h3>Challenge 1: Create a title <span class="badge no" data-badge>Not yet</span></h3>
-            <p>Write a title on the first line.</p>
-            <ul>
-              <li>Make it <b>Big</b> (Size: Huge or Giant)</li>
-              <li>Make it <b>Centered</b></li>
-            </ul>
-            <div class="row">
-              <button class="btn" data-check="1">Check</button>
-              <span class="small" data-msg></span>
-            </div>
+            <h3>Challenge 1: Write a paragraph <span class="badge no" data-badge>Not yet</span></h3>
+            <p>Write at least <b>20 characters</b> in the editor.</p>
+            <div class="sub" data-msg></div>
           </div>
 
           <div class="challenge" id="c2">
-            <h3>Challenge 2: Color magic <span class="badge no" data-badge>Not yet</span></h3>
-            <p>Choose ONE sentence and make it colorful.</p>
-            <ul>
-              <li>Change the <b>text color</b></li>
-              <li>Make at least 2 words <b>Bold</b></li>
-            </ul>
-            <div class="row">
-              <button class="btn" data-check="2">Check</button>
-              <span class="small" data-msg></span>
-            </div>
+            <h3>Challenge 2: Change text style <span class="badge no" data-badge>Not yet</span></h3>
+            <p>Make some text <b>bold</b> or <b>colored</b>.</p>
+            <div class="sub" data-msg></div>
           </div>
 
           <div class="challenge" id="c3">
             <h3>Challenge 3: Make a list <span class="badge no" data-badge>Not yet</span></h3>
-            <p>Create a list of things for a robot.</p>
-            <ul>
-              <li>Make a <b>bulleted</b> list with 3 items</li>
-              <li>Then make a <b>numbered</b> list with 3 steps</li>
-            </ul>
-            <div class="row">
-              <button class="btn" data-check="3">Check</button>
-              <span class="small" data-msg></span>
-            </div>
+            <p>Create a <b>bulleted</b> or <b>numbered</b> list.</p>
+            <div class="sub" data-msg></div>
           </div>
 
           <div class="challenge" id="c4">
-            <h3>Challenge 4: Newspaper mode <span class="badge no" data-badge>Not yet</span></h3>
-            <p>Turn your story into a mini newspaper!</p>
-            <ul>
-              <li>Switch to <b>2 columns</b></li>
-              <li>Write at least 2 short paragraphs</li>
-            </ul>
-            <div class="row">
-              <button class="btn" data-check="4">Check</button>
-              <span class="small" data-msg></span>
-            </div>
+            <h3>Challenge 4: Align text <span class="badge no" data-badge>Not yet</span></h3>
+            <p>Center or right-align any text.</p>
+            <div class="sub" data-msg></div>
           </div>
 
           <div class="challenge" id="c5">
-            <h3>Challenge 5: Perfect layout <span class="badge no" data-badge>Not yet</span></h3>
-            <p>Make it look great.</p>
-            <ul>
-              <li>Use <b>Justify</b> on one paragraph</li>
-              <li>Underline one important word</li>
-              <li>Switch to <b>3 columns</b></li>
-            </ul>
-            <div class="row">
-              <button class="btn" data-check="5">Check</button>
-              <span class="small" data-msg></span>
-            </div>
+            <h3>Challenge 5: Split into columns <span class="badge no" data-badge>Not yet</span></h3>
+            <p>Use the <b>Columns</b> menu and choose <b>2 columns</b>.</p>
+            <div class="sub" data-msg></div>
           </div>
 
-          <div class="row">
-            <button class="btn green" id="btnCheckAll">✅ Check all</button>
+          <div style="margin-top:6px">
             <span class="small" id="allMsg"></span>
           </div>
         </div>
       </aside>
+
     </div>
   </main>
 
   <script>
-    // --- Helpers ---
     const editor = document.getElementById('editor');
     const fontSize = document.getElementById('fontSize');
     const fontColor = document.getElementById('fontColor');
     const columns = document.getElementById('columns');
     const progressEl = document.getElementById('progress');
+    const progressFill = document.getElementById('progressFill');
+    const allMsg = document.getElementById('allMsg');
 
     function exec(cmd, value=null){
       editor.focus();
-      try{
-        document.execCommand(cmd, false, value);
-      }catch(e){
-        console.warn('Command failed:', cmd, e);
-      }
-      updatePressedStates();
-    }
-
-    function updatePressedStates(){
-      document.querySelectorAll('button[data-cmd]').forEach(btn=>{
-        const cmd = btn.dataset.cmd;
-        if (["bold","italic","underline"].includes(cmd)) {
-          try{
-            const state = document.queryCommandState(cmd);
-            btn.setAttribute('aria-pressed', state ? 'true' : 'false');
-          }catch{}
-        }
-      });
+      try{ document.execCommand(cmd, false, value); }catch(e){}
     }
 
     function setColumns(n){
       editor.classList.remove('cols-1','cols-2','cols-3');
       editor.classList.add(`cols-${n}`);
+      scheduleChecks();
     }
 
-    function hasAnyColoredSpan(){
-      return !!editor.querySelector('[style*="color"]');
+    document.querySelectorAll('button[data-cmd]').forEach(btn=>{
+      btn.addEventListener('click', () => { exec(btn.dataset.cmd); scheduleChecks(); });
+    });
+
+    fontSize.addEventListener('change', () => { exec('fontSize', fontSize.value); scheduleChecks(); });
+    fontColor.addEventListener('input', () => { exec('foreColor', fontColor.value); scheduleChecks(); });
+    columns.addEventListener('change', () => setColumns(columns.value));
+
+    document.getElementById('btnUndo').addEventListener('click', ()=>{ exec('undo'); scheduleChecks(); });
+    document.getElementById('btnRedo').addEventListener('click', ()=>{ exec('redo'); scheduleChecks(); });
+    document.getElementById('btnPrint').addEventListener('click', ()=>window.print());
+
+    document.getElementById('btnClear').addEventListener('click', ()=>{
+      if(confirm('Clear everything?')){
+        editor.innerHTML = '';
+        editor.focus();
+        columns.value = '1';
+        setColumns(1);
+        runChecks();
+      }
+    });
+
+    document.getElementById('btnReset').addEventListener('click', ()=>{
+      if(confirm('Reset back to a blank page?')){
+        editor.innerHTML = '';
+        editor.focus();
+        columns.value = '1';
+        setColumns(1);
+        runChecks();
+      }
+    });
+
+    let t;
+    function scheduleChecks(){
+      clearTimeout(t);
+      t = setTimeout(runChecks, 120);
     }
 
-    function hasUnderline(){
-      return !!editor.querySelector('u, span[style*="underline"]');
-    }
+    editor.addEventListener('input', scheduleChecks);
 
-    function hasJustifiedParagraph(){
-      return !!editor.querySelector('[style*="text-align: justify"], p[align="justify"], div[align="justify"]');
-    }
-
-    function firstLineLooksLikeTitle(){
-      const h = editor.querySelector('h1,h2');
-      if (h) return true;
-      const first = editor.firstElementChild;
-      if (!first) return false;
-      const bigFont = first.querySelector('font[size="5"], font[size="6"], font[size="7"]');
-      return !!bigFont;
-    }
-
-    function hasCenteredBlock(){
-      return !!editor.querySelector('[style*="text-align: center"], p[align="center"], div[align="center"], h1[style*="center"], h2[style*="center"]');
-    }
-
-    function countListItems(selector){
-      const list = editor.querySelectorAll(selector);
-      let total = 0;
-      list.forEach(l => total += l.querySelectorAll('li').length);
-      return {lists: list.length, items: total};
-    }
-
-    function countParagraphs(){
-      const blocks = Array.from(editor.querySelectorAll('p, div'));
-      return blocks.filter(b => b.textContent.trim().length > 20).length;
-    }
-
-    function hasBold(){
-      return !!editor.querySelector('b,strong');
-    }
-
-    function setBadge(chId, ok, msg){
-      const box = document.getElementById('c'+chId);
+    function setBadge(ok, msg){
+      const box = document.getElementById('c1');
       const badge = box.querySelector('[data-badge]');
       const msgEl = box.querySelector('[data-msg]');
       badge.classList.toggle('ok', ok);
@@ -614,108 +469,96 @@
       msgEl.textContent = msg || '';
     }
 
-    function updateProgress(results){
-      const done = results.filter(Boolean).length;
-      progressEl.textContent = `Progreso: ${done}/5`;
-      const pf = document.getElementById('progressFill');
-      if (pf) pf.style.width = `${(done/5)*100}%`;
+    function setMini(ok){
+      const el = document.getElementById('mini1');
+      el.classList.toggle('done', ok);
+      const dot = el.querySelector('.dot');
+      dot.textContent = ok ? '✅' : (el.dataset.emoji || '⭐');
     }
 
-    // --- Toolbar wiring ---
-    document.querySelectorAll('button[data-cmd]').forEach(btn=>{
-      btn.addEventListener('click', () => exec(btn.dataset.cmd));
-    });
-
-    fontSize.addEventListener('change', () => exec('fontSize', fontSize.value));
-    fontColor.addEventListener('input', () => exec('foreColor', fontColor.value));
-
-    columns.addEventListener('change', () => setColumns(columns.value));
-
-    document.getElementById('btnUndo').addEventListener('click', ()=>exec('undo'));
-    document.getElementById('btnRedo').addEventListener('click', ()=>exec('redo'));
-
-    document.getElementById('btnClear').addEventListener('click', ()=>{
-      if(confirm('Clear everything?')){
-        editor.innerHTML = '';
-        editor.focus();
-        updatePressedStates();
-      }
-    });
-
-    const initialHTML = editor.innerHTML;
-    document.getElementById('btnReset').addEventListener('click', ()=>{
-      if(confirm('Reset the practice text back to the start?')){
-        editor.innerHTML = initialHTML;
-        setColumns(1);
-        columns.value = '1';
-        updatePressedStates();
-        [1,2,3,4,5].forEach(i=>setBadge(i,false,''));
-        updateProgress([false,false,false,false,false]);
-        document.getElementById('allMsg').textContent = '';
-      }
-    });
-
-    document.getElementById('btnPrint').addEventListener('click', ()=>window.print());
-
-    document.addEventListener('selectionchange', ()=>{
-      const sel = document.getSelection();
-      if(!sel || sel.rangeCount === 0) return;
-      const node = sel.anchorNode;
-      if(node && editor.contains(node)) updatePressedStates();
-    });
-
-    // --- Challenge checks ---
-    function check1(){
-      const ok = firstLineLooksLikeTitle() && hasCenteredBlock();
-      setBadge(1, ok, ok ? 'Nice title!' : 'Make the first line big AND centered.');
+    function checkColumns(){
+      const ok = editor.classList.contains('cols-2');
+      setBadge(ok, ok ? 'Awesome! You used 2 columns.' : 'Open Columns and choose 2.');
+      setMini(ok);
+      progressEl.textContent = ok ? '1/1' : '0/1';
+      progressFill.style.width = ok ? '100%' : '0%';
+      allMsg.textContent = ok ? '🎉 Badge unlocked!' : 'Try it now — choose 2 columns.';
       return ok;
     }
 
-    function check2(){
-      const ok = hasAnyColoredSpan() && hasBold();
-      setBadge(2, ok, ok ? 'Color + bold found!' : 'Use the color picker AND bold at least 2 words.');
-      return ok;
+    function runChecks(){
+      let done = 0;
+
+      // Challenge 1: write text
+      const textLen = editor.innerText.trim().length;
+      const ok1 = textLen >= 20;
+      updateChallenge('c1', ok1, ok1 ? 'Nice writing!' : 'Keep writing...');
+      updateMini('mini1', ok1);
+      if(ok1) done++;
+
+      // Challenge 2: style text
+      const ok2 = editor.innerHTML.includes('<b>') || editor.innerHTML.includes('color');
+      updateChallenge('c2', ok2, ok2 ? 'Great style!' : 'Try bold or color.');
+      updateMini('mini2', ok2);
+      if(ok2) done++;
+
+      // Challenge 3: list
+      const ok3 = editor.querySelector('ul,ol');
+      updateChallenge('c3', ok3, ok3 ? 'List created!' : 'Use bullets or numbers.');
+      updateMini('mini3', ok3);
+      if(ok3) done++;
+
+      // Challenge 4: alignment
+      const ok4 = editor.innerHTML.includes('text-align');
+      updateChallenge('c4', ok4, ok4 ? 'Well aligned!' : 'Center or right-align text.');
+      updateMini('mini4', ok4);
+      if(ok4) done++;
+
+      // Challenge 5: columns
+      const ok5 = editor.classList.contains('cols-2');
+      updateChallenge('c5', ok5, ok5 ? 'Awesome columns!' : 'Choose 2 columns.');
+      updateMini('mini5', ok5);
+      if(ok5) done++;
+
+      progressEl.textContent = `${done}/5`;
+      progressFill.style.width = `${(done/5)*100}%`;
+      allMsg.textContent = done === 5 ? '🎉 All challenges completed!' : 'Complete all challenges!';
     }
 
-    function check3(){
-      const ul = countListItems('ul');
-      const ol = countListItems('ol');
-      const ok = (ul.lists >= 1 && ul.items >= 3) && (ol.lists >= 1 && ol.items >= 3);
-      setBadge(3, ok, ok ? 'Lists look great!' : 'Need ≥3 bullet items AND ≥3 numbered items.');
-      return ok;
+    function updateChallenge(id, ok, msg){
+      const box = document.getElementById(id);
+      const badge = box.querySelector('[data-badge]');
+      const msgEl = box.querySelector('[data-msg]');
+      badge.classList.toggle('ok', ok);
+      badge.classList.toggle('no', !ok);
+      badge.textContent = ok ? 'Done!' : 'Not yet';
+      msgEl.textContent = msg;
     }
 
-    function check4(){
-      const ok = editor.classList.contains('cols-2') && countParagraphs() >= 2;
-      setBadge(4, ok, ok ? 'Newspaper mode activated!' : 'Switch to 2 columns and write 2 short paragraphs.');
-      return ok;
+    function updateMini(id, ok){
+      const el = document.getElementById(id);
+      el.classList.toggle('done', ok);
+      const dot = el.querySelector('.dot');
+      dot.textContent = ok ? '✅' : el.dataset.emoji;
     }
 
-    function check5(){
-      const ok = editor.classList.contains('cols-3') && hasJustifiedParagraph() && hasUnderline();
-      setBadge(5, ok, ok ? 'Polished layout!' : 'Use Justify on a paragraph, underline a word, and switch to 3 columns.');
-      return ok;
+    // ---- Minimal tests (run once on load; check Console for results) ----
+    function runTests(){
+      console.assert(typeof setColumns === 'function', '[TEST] setColumns should exist');
+      setColumns(1);
+      console.assert(editor.classList.contains('cols-1'), '[TEST] cols-1 should be applied');
+      setColumns(2);
+      console.assert(editor.classList.contains('cols-2'), '[TEST] cols-2 should be applied');
+      setColumns(3);
+      console.assert(editor.classList.contains('cols-3'), '[TEST] cols-3 should be applied');
+      setColumns(1);
+      console.log('[TEST] columns switching tests passed (if no asserts failed)');
     }
 
-    document.querySelectorAll('button[data-check]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const results = [check1(), check2(), check3(), check4(), check5()];
-        updateProgress(results);
-      });
-    });
-
-    document.getElementById('btnCheckAll').addEventListener('click', ()=>{
-      const results = [check1(), check2(), check3(), check4(), check5()];
-      updateProgress(results);
-      const done = results.filter(Boolean).length;
-      document.getElementById('allMsg').textContent =
-        done === 5 ? '🎉 All challenges completed!' : `Keep going — ${5-done} left.`;
-    });
-
-    // Start state
     setColumns(1);
-    updatePressedStates();
-    updateProgress([false,false,false,false,false]);
+    runChecks();
+    runTests();
   </script>
 </body>
 </html>
+
